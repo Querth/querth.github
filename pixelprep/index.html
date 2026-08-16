@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelPrep — bulk photo resizer for online sellers</title>
+  <meta name="description" content="Resize product photos in bulk to the exact sizes Etsy, Shopify, Amazon, eBay and Instagram require. Runs entirely in your browser — nothing is uploaded.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">▦</span>
+        <span class="brand__name">PixelPrep</span>
+      </div>
+      <span id="planBadge" class="badge">Free</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="intro">
+      <h1>Resize a whole shoot in one click.</h1>
+      <p>
+        Drop in your product photos, pick the marketplaces you sell on, and
+        get every size ready to upload — Etsy, Shopify, Amazon, eBay,
+        Instagram. Nothing leaves your browser: no uploads, no accounts,
+        no server ever sees your photos.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="step1">
+      <h2 id="step1"><span class="step">1</span> Add photos</h2>
+
+      <div id="drop" class="dropzone" tabindex="0" role="button"
+           aria-label="Choose image files, or drag and drop them here">
+        <p class="dropzone__title">Drag photos here, or click to choose</p>
+        <p class="dropzone__hint">JPG, PNG, WebP, HEIC (where your browser supports it)</p>
+      </div>
+      <input id="picker" type="file" accept="image/*" multiple hidden>
+
+      <div class="file-list-head">
+        <span id="fileCount">No images yet</span>
+        <span id="limitNote" class="note note--warn" hidden></span>
+      </div>
+      <ul id="fileList" class="file-list"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="step2">
+      <h2 id="step2"><span class="step">2</span> Choose sizes</h2>
+      <div id="presets" class="presets"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="step3">
+      <h2 id="step3"><span class="step">3</span> Options</h2>
+
+      <div class="options-grid">
+        <label class="field">
+          Fit
+          <select id="fit">
+            <option value="contain" selected>Fit inside (letterbox)</option>
+            <option value="cover">Fill frame (crop edges)</option>
+          </select>
+        </label>
+
+        <label id="bgRow" class="field">
+          Background
+          <input id="bg" type="color" value="#ffffff">
+        </label>
+
+        <label class="field">
+          Format
+          <select id="format">
+            <option value="image/jpeg" selected>JPG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </label>
+
+        <label id="qualityRow" class="field">
+          Quality — <span id="qualityValue">85</span>%
+          <input id="quality" type="range" min="40" max="100" value="85">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel panel--action">
+      <button id="run" class="button button--primary" disabled>Resize</button>
+      <p id="status" class="status status--idle"></p>
+    </section>
+
+    <section id="results" class="panel" hidden>
+      <div class="results-head">
+        <h2>Results</h2>
+        <button id="zipAll" class="button" hidden>Download all as ZIP</button>
+      </div>
+      <div id="resultGrid" class="result-grid"></div>
+    </section>
+
+    <section class="panel panel--pro" aria-labelledby="proHeading">
+      <h2 id="proHeading">PixelPrep Pro — $9</h2>
+      <ul class="pro-list">
+        <li>Unlimited photos per batch (free: 5)</li>
+        <li>All marketplace sizes at once (free: 1 at a time)</li>
+        <li>One-click ZIP of everything</li>
+        <li>Pay once. No account, no subscription.</li>
+      </ul>
+
+      <a class="button button--primary" href="#" id="buyLink" target="_blank" rel="noopener">
+        Buy a license — $9
+      </a>
+
+      <div class="license">
+        <label for="licenseKey">Already bought it? Enter your key:</label>
+        <div class="license__row">
+          <input id="licenseKey" type="text" placeholder="PXP-XXXXX-XXXXX">
+          <button id="activate" class="button">Activate</button>
+        </div>
+        <p id="licenseNote" class="note"></p>
+      </div>
+    </section>
+
+    <section class="panel panel--faq" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">How this works</h2>
+      <details>
+        <summary>Do my photos get uploaded anywhere?</summary>
+        <p>No. Everything happens in your browser using the HTML canvas.
+           Your photos never leave your device — there is nothing to
+           upload to, because this tool has no server.</p>
+      </details>
+      <details>
+        <summary>Why is it $9 once instead of a subscription?</summary>
+        <p>It's a small utility that solves one job. A subscription for
+           that would be annoying to pay and annoying to build — a single
+           fair price is simpler for everyone.</p>
+      </details>
+      <details>
+        <summary>What if I close the tab before downloading?</summary>
+        <p>The resized images only exist in this browser tab's memory, so
+           closing it clears them. Download or ZIP them before you
+           navigate away.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>PixelPrep — a tiny tool, built to solve one job well.</p>
+    </div>
+  </footer>
+
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
