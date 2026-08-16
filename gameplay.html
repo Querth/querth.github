@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dota 2 Gameplay</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -20,13 +21,19 @@
       <li><a href="tournaments.html">Tournaments</a></li>
       <li><a href="community.html">Community</a></li>
     </ul>
+    <!-- TODO: no sign-in backend yet; button is presentational for now. -->
+    <button class="signin-btn" type="button">Sign In</button>
   </nav>
-  <video controls>
-    <source src="vdo.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  
+
   <main>
+    <!-- The <video> that was here pointed at vdo.mp4, which was never
+         uploaded to the repo, so it rendered as a broken player. Re-add it
+         once the file exists:
+    <video controls width="100%">
+      <source src="vdo.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    -->
     <h2>How to Play Dota 2</h2>
     <p>Dota 2 is a game where two teams of five players compete to destroy the enemy team's ancient.</p>
     <!-- Additional content here -->

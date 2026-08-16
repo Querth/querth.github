@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dota 2 Community</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -20,7 +21,8 @@
       <li><a href="tournaments.html">Tournaments</a></li>
       <li><a href="community.html">Community</a></li>
     </ul>
-    <button class="signin-btn">Sign In</button>
+    <!-- TODO: no sign-in backend yet; button is presentational for now. -->
+    <button class="signin-btn" type="button">Sign In</button>
   </nav>
 
   <main>
@@ -50,19 +52,20 @@
     </div>
     <div class="feedback-form">
       <h3>Give us your feedback</h3>
-      <form>
+      <form id="feedbackForm">
         <label for="name">Name:</label>
         <input type="text" id="name" name="name" required>
-  
+
         <label for="email">Email:</label>
         <input type="email" id="email" name="email" required>
-  
+
         <label for="feedback">Feedback:</label>
         <textarea id="feedback" name="feedback" required></textarea>
-  
+
         <input type="submit" value="Submit">
         <input type="reset" value="Reset">
       </form>
+      <p id="feedbackStatus" class="form-status" role="status"></p>
     </div>
   </main>
 
